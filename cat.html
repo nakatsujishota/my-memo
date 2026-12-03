@@ -3,18 +3,234 @@
 <head>
     <title>Animal Quiz</title>
     <style>
-        /*ホームページの背景、レイアウト*/
+        /* ホームページの背景、レイアウト */
         body {
             margin: 0;
             padding: 40px 20px;
             background-color: #d8f3dc; 
             color: #222222;
             font-family: sans-serif;
+            text-align: center;
+        }
+
+        /* 難易度・クイズ・結果の3つの箱の共通設定 */
+        #level-box, #quiz-box, #result-box {
+            background-color: #ffffff;
+            padding: 20px;
+            max-width: 500px;
+            margin: 20px auto;
+        }
+
+        /* 最初はクイズ画面と結果画面を隠しておく */
+        #quiz-box, #result-box {
+            display: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            min-width: 80px;
         }
     </style>
 </head>
 
 <body>
+    <h1>猫のクイズ</h1>
+    <div id="level-box">
+        <p>難易度を選んでね</p>
+        <button onclick="startEasy()">初級</button>
+        <button onclick="startNormal()">中級</button>
+        <button onclick="startHard()">上級</button>
+    </div>
+    <div id="level-info">
+        <p><strong>【初級】</strong> 誰でも知っている基本や可愛い雑学</p>
+        <p><strong>【中級】</strong> 飼っている人ならわかる仕草や習性</p>
+        <p><strong>【上級】</strong> 獣医さんやマニアレベルの豆知識</p>
+    </div>
+    <div id="quiz-box">
+        <img id="quiz-image" src="" alt="クイズ画像" style="max-width: 100%; max-height: 200px; display: none; margin: 0 auto 15px;">
+        <p id="question">ここに問題が出る</p>
+        <div id="choices-box"></div>
+    </div>
+    <div id="result-box">
+        <h2>結果発表！</h2>
+        <p id="score-text"></p>
+        <p id="rank-message" style="font-weight: bold; font-size: 18px; color: #2b9348;"></p>
+        <div id="answer-list" style="text-align: left; margin-top: 20px;"></div>
+        <button onclick="location.reload()">難易度選択に戻る</button>
+    </div>
+
+    <p><a href="index.html">戻る</a></p>
+
+    <script>
+        const easyQuiz = [
+            { q: "猫は1日のうち、平均して約何時間くらい寝ている？", c: ["約14〜16時間", "約6〜8時間", "約20〜22時間"], a: "約14〜16時間" },
+            { q: "猫が食べてはいけない危険な食べ物はどれ？", c: ["ネギ・玉ねぎ", "ゆでたササミ", "かつお節"], a: "ネギ・玉ねぎ" },
+            { q: "猫が甘えているときやリラックスしているときに喉から出す音は？", c: ["ゴロゴロ", "シャー", "ウーー"], a: "ゴロゴロ" },
+            { q: "猫が高いところから落ちても上手に着地できるのはなぜ？", c: ["空中で体をひねって足から着地できるから", "羽が生えているから", "体重がほとんどないから"], a: "空中で体をひねって足から着地できるから" },
+            { q: "猫のヒゲを切ってしまうとどうなる？", c: ["バランス感覚が鈍り、狭い場所を通れなくなる", "鳴き声が出なくなる", "毛がすべて抜ける"], a: "バランス感覚が鈍り、狭い場所を通れなくなる" },
+            { q: "三毛猫（みけねこ）のほとんどはオスとメスのどっち？", c: ["メス", "オス"], a: "メス" },
+            { q: "猫が自分の体をペロペロ舐める（毛づくろい）一番の理由は？", c: ["体を清潔に保ち、体温を調節するため", "お腹が空いているから", "飼い主のマネをしているから"], a: "体を清潔に保ち、体温を調節するため" },
+            { q: "猫が狭いダンボール箱や袋に入りたがるのはなぜ？", c: ["敵から身を守れて安心するから", "暗闇で目を鍛えるため", "冬眠の準備をするため"], a: "敵から身を守れて安心するから" },
+            { q: "猫の前足と後ろ足、指（肉球）の数が合計で多いのはどっち？", c: ["前足（5本）", "後ろ足（4本）", "どちらも同じ"], a: "前足（5本）" },
+            { q: "耳が前に折れ曲がっているのが特徴のこの猫種は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-L5AQNPfRWX-rFzJB2i3oXiBu47ZBF4c__nNAK7GZkg&s=10", c: ["スコティッシュフォールド", "アメリカンショートヘア", "マンチカン"], a: "スコティッシュフォールド" }
+        ];
+
+        const normalQuiz = [
+            { q: "猫がしっぽをピンと真っ直ぐ立てて近づいてくるときはどんな気持ち？", c: ["「嬉しい！」「甘えたい！」と機嫌が良い", "怒って威嚇している", "体調が悪くて辛い"], a: "「嬉しい！」「甘えたい！」と機嫌が良い" },
+            { q: "猫が飼い主の目をじっと見て、ゆっくりまばたきをする意味は？", c: ["「大好き・信頼しているよ」のサイン", "目にゴミが入っている", "眠たくて限界のサイン"], a: "「大好き・信頼しているよ」のサイン" },
+            { q: "猫の舌がザラザラしている主な役割は？", c: ["毛づくろいのブラシや、骨についた肉を削ぎ落とすため", "熱い食べ物を冷ますため", "氷を削って食べるため"], a: "毛づくろいのブラシや、骨についた肉を削ぎ落とすため" },
+            { q: "猫が人間には感じにくい「味覚」はどれ？", c: ["甘味（あまみ）", "苦味（にがみ）", "酸味（さんみ）"], a: "甘味（あまみ）" },
+            { q: "猫が前足でふみふみと揉むような仕草をするのはなぜ？", c: ["子猫のときに母猫のおっぱいを飲んでいた名残", "爪を研いでいる", "床の硬さを調べている"], a: "子猫のときに母猫のおっぱいを飲んでいた名残" },
+            { q: "猫が獲物（鳥や虫など）を見つけたときに「カカカッ」と歯を鳴らす行動を何と言う？", c: ["クラッキング", "グルーミング", "フレーメン反応"], a: "クラッキング" },
+            { q: "猫の汗腺（汗をかく場所）があるのはどこ？", c: ["肉球と鼻の頭", "背中とお腹", "耳の裏"], a: "肉球と鼻の頭" },
+            { q: "猫が自分の顔や体を飼い主にスリスリと擦り付ける理由は？", c: ["自分のにおいをつけて「自分のもの（仲間）」とマーキングするため", "顔がかゆいから", "汚れを拭き取っているから"], a: "自分のにおいをつけて「自分のもの（仲間）」とマーキングするため" },
+            { q: "猫の目が暗闇で光って見えるのは、目の奥にある何という反射板のおかげ？", c: ["タペタム", "メラニン", "コルネア"], a: "タペタム" },
+            { q: "手足が短く「猫界のダックスフンド」とも呼ばれる猫種は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxbob6RFjbAWWzZkT0uup-1UQk0MGClA_Efj8vSmEVog&s=10", c: ["マンチカン", "ロシアンブルー", "ペルシャ"], a: "マンチカン" }
+        ];
+
+        const hardQuiz = [
+            { q: "猫が独特のにおいを嗅いだあと、口を半開きにして固まる表情を何と言う？", c: ["フレーメン反応", "モロー反射", "パブロフ反応"], a: "フレーメン反応" },
+            { q: "大人の猫の歯は全部で何本ある？", c: ["30本", "42本", "24本"], a: "30本" },
+            { q: "日本にイエネコが本格的に伝わったきっかけとして有名なのは？", c: ["仏教の経典をネズミから守るため船に乗せられた", "戦国武将がペットとして輸入した", "江戸時代にオランダから献上された"], a: "仏教の経典をネズミから守るため船に乗せられた" },
+            { q: "猫の聴覚は人間の約何倍優れていると言われている？", c: ["約4〜5倍", "約100倍", "人間とほぼ同じ"], a: "約4〜5倍" },
+            { q: "猫がゴロゴロと喉を鳴らす音の周波数には、どんな効果があると言われている？", c: ["骨の治癒を早めたり、人間のストレスを和らげる効果", "虫を寄せ付けない効果", "他の猫を威嚇する効果"], a: "骨の治癒を早めたり、人間のストレスを和らげる効果" },
+            { q: "しっぽが短く丸い「ジャパニーズ・ボブテイル」のしっぽの形は何に例えられる？", c: ["ポンポン（うさぎのしっぽ）", "カギしっぽ", "タヌキのしっぽ"], a: "ポンポン（うさぎのしっぽ）" },
+            { q: "猫が「ニャー」と鳴いてコミュニケーションをとるのは主に誰に対して？", c: ["人間に対して（猫同士ではあまり鳴かない）", "他の猫に対して", "犬に対して"], a: "人間に対して（猫同士ではあまり鳴かない）" },
+            { q: "猫の鎖骨（さこつ）はどうなっている？", c: ["退化して小さく、筋肉に埋まっている", "人間より太くて頑丈", "鎖骨は存在しない"], a: "退化して小さく、筋肉に埋まっている" },
+            { q: "アロマオイル（精油）が猫にとって危険な理由は？", c: ["猫の肝臓では植物の成分を分解できず中毒を起こすから", "においが強すぎて鼻が麻痺するから", "毛が変色するから"], a: "猫の肝臓では植物の成分を分解できず中毒を起こすから" },
+            { q: "青みがかったグレーの被毛とエメラルドグリーンの目が特徴の猫種は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3hBxhc8qVvFsjJYCpjOvrCMDHAAtZivhZkUm4kh_8QA&s=10", c: ["ロシアンブルー", "シャルトリュー", "ブリティッシュショートヘア"], a: "ロシアンブルー" }
+        ];
+
+
+        let nowQuiz = []; 
+        let count = 0;    
+        let score = 0;
+        let userAnswers = [];    
+
+        function shuffle(array) {
+            const copy = [...array];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startEasy() {
+            nowQuiz = shuffle(easyQuiz); 
+            count = 0;
+            score = 0;
+            userAnswers = [];
+            document.getElementById("level-box").style.display = "none";
+            document.getElementById("level-info").style.display = "none";
+            document.getElementById("quiz-box").style.display = "block";
+            show();
+        }
+
+        function startNormal() {
+            nowQuiz = shuffle(normalQuiz); 
+            count = 0;
+            score = 0;
+            document.getElementById("level-box").style.display = "none";
+            document.getElementById("level-info").style.display = "none";
+            document.getElementById("quiz-box").style.display = "block";
+            show();
+        }
+
+        function startHard() {
+            nowQuiz = shuffle(hardQuiz);
+            count = 0; 
+            score = 0;
+            document.getElementById("level-box").style.display = "none";
+            document.getElementById("level-info").style.display = "none";
+            document.getElementById("quiz-box").style.display = "block";
+            show();
+        }
+
+        function show() {
+            document.getElementById("question").textContent = nowQuiz[count].q;
+
+            const imgElement = document.getElementById("quiz-image");
+            if (nowQuiz[count].img) {
+                imgElement.src = nowQuiz[count].img;
+                imgElement.style.display = "block";
+            } else {
+                imgElement.style.display = "none";
+            }
+
+            const choicesBox = document.getElementById("choices-box");
+            choicesBox.innerHTML = ""; 
+
+            let choices = nowQuiz[count].c;
+            if (choices[0] !== "○") {
+                choices = shuffle(choices);
+            }
+
+            for (let i = 0; i < choices.length; i++) {
+                const btn = document.createElement("button");
+                btn.textContent = choices[i];
+                btn.onclick = function() {
+                    check(choices[i]);
+                };
+                choicesBox.appendChild(btn);
+            }
+        }
+
+        function check(selectedText) {
+            const isCorrect = (selectedText === nowQuiz[count].a);
+            if (selectedText === nowQuiz[count].a) {
+                score = score + 1;
+            }
+
+            userAnswers.push({
+                question: nowQuiz[count].q,
+                selected: selectedText,
+                correct: nowQuiz[count].a,
+                isCorrect: isCorrect
+            });
+
+            count = count + 1;
+
+            if (count < nowQuiz.length) {
+                show();
+            } else {
+                document.getElementById("quiz-box").style.display = "none";
+                document.getElementById("result-box").style.display = "block";
+                document.getElementById("score-text").textContent = 
+                    nowQuiz.length + "問中 " + score + "問 正解！";
+                
+                const answerList = document.getElementById("answer-list");
+                answerList.innerHTML = "";
+
+                for (let i = 0; i < userAnswers.length; i++) {
+                    const item = userAnswers[i];
+                    const mark = item.isCorrect ? "⭕ 正解！" : "❌ 不正解";
+
+                    const div = document.createElement("div");
+                    div.style.borderBottom = "1px solid #ccc";
+                    div.style.padding = "10px 0";
+                    div.innerHTML = 
+                        "<p><strong>第" + (i + 1) + "問：" + mark + "</strong><br>" + item.question + "</p>" +
+                        "<p>あなたの答え：" + item.selected + "<br>" +
+                        "<span style='color: #d90429; font-weight: bold;'>正解：" + item.correct + "</span></p>";
+                    answerList.appendChild(div);
+                    let message = "";
+                            if (score === nowQuiz.length) {
+                                message = "👑 パーフェクト！あなたは完璧な動物マスターです！";
+                            } else if (score >= 7) {
+                                message = "🎉 素晴らしい！かなりの動物好きですね！";
+                            } else if (score >= 4) {
+                                message = "👍 まずまずの成績！あと少しで博士レベル！";
+                            } else {
+                                message = "🐾 惜しい！解説を読んで再挑戦してみよう！";
+                            }
+                            document.getElementById("rank-message").textContent = message;
+                }
+        }
+    }
+    </script>
 </body>    
 
 </html>

@@ -3,18 +3,234 @@
 <head>
     <title>Animal Quiz</title>
     <style>
-        /*ホームページの背景、レイアウト*/
+        /* ホームページの背景、レイアウト */
         body {
             margin: 0;
             padding: 40px 20px;
             background-color: #d8f3dc; 
             color: #222222;
             font-family: sans-serif;
+            text-align: center;
+        }
+
+        /* 難易度・クイズ・結果の3つの箱の共通設定 */
+        #level-box, #quiz-box, #result-box {
+            background-color: #ffffff;
+            padding: 20px;
+            max-width: 500px;
+            margin: 20px auto;
+        }
+
+        /* 最初はクイズ画面と結果画面を隠しておく */
+        #quiz-box, #result-box {
+            display: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            min-width: 80px;
         }
     </style>
 </head>
 
 <body>
+    <h1>ハムスターのクイズ</h1>
+    <div id="level-box">
+        <p>難易度を選んでね</p>
+        <button onclick="startEasy()">初級</button>
+        <button onclick="startNormal()">中級</button>
+        <button onclick="startHard()">上級</button>
+    </div>
+    <div id="level-info">
+        <p><strong>【初級】</strong> 誰でも知っている基本や可愛い雑学</p>
+        <p><strong>【中級】</strong> 飼っている人ならわかる仕草や習性</p>
+        <p><strong>【上級】</strong> 獣医さんやマニアレベルの豆知識</p>
+    </div>
+    <div id="quiz-box">
+        <img id="quiz-image" src="" alt="クイズ画像" style="max-width: 100%; max-height: 200px; display: none; margin: 0 auto 15px;">
+        <p id="question">ここに問題が出る</p>
+        <div id="choices-box"></div>
+    </div>
+    <div id="result-box">
+        <h2>結果発表！</h2>
+        <p id="score-text"></p>
+        <p id="rank-message" style="font-weight: bold; font-size: 18px; color: #2b9348;"></p>
+        <div id="answer-list" style="text-align: left; margin-top: 20px;"></div>
+        <button onclick="location.reload()">難易度選択に戻る</button>
+    </div>
+
+    <p><a href="index.html">戻る</a></p>
+
+    <script>
+        const easyQuiz = [
+            { q: "ハムスターが昼間は巣箱で寝ていて、夜になると元気に活動するのはなぜ？", c: ["夜行性（やこうせい）の動物だから", "昼間は目が全く見えないから", "昼間はご飯を食べてはいけないから"], a: "夜行性（やこうせい）の動物だから" },
+            { q: "ハムスターが口の中にエサをパンパンに詰め込む場所の名前は？", c: ["頬袋（ほおぶくろ）", "胃袋（いぶくろ）", "エサ袋（えさぶくろ）"], a: "頬袋（ほおぶくろ）" },
+            { q: "ハムスターがケージの中で回し車をグルグル走るのはなぜ？", c: ["運動不足やストレスを解消するため", "電気を作るため", "迷子になっているから"], a: "運動不足やストレスを解消するため" },
+            { q: "ハムスターのしっぽは長い？短い？", c: ["とても短い（ちょこんとしている）", "体と同じくらい長い"], a: "とても短い（ちょこんとしている）" },
+            { q: "ハムスターは水浴び（シャンプー）をさせてはいけない？", c: ["○（体温が奪われて命に関わるため、砂浴びをさせる）", "×（毎日お風呂に入れるべき）"], a: "○（体温が奪われて命に関わるため、砂浴びをさせる）" },
+            { q: "ひまわりの種はハムスターの大好物だが、毎日たくさんあげてもいい？", c: ["×（脂肪分が多く太りすぎるため、おやつ程度にする）", "○（主食として山盛りあげるべき）"], a: "×（脂肪分が多く太りすぎるため、おやつ程度にする）" },
+            { q: "英語の「hamster（ハムスター）」の語源となったドイツ語の意味は？", c: ["ためこむ・買いだめする", "小さく走る", "夜に歌う"], a: "ためこむ・買いだめする" },
+            { q: "ハムスターの前歯は一生伸び続ける？", c: ["○", "×"], a: "○" },
+            { q: "ハムスターが後ろ足だけで立ち上がって辺りをキョロキョロするのはどんなとき？", c: ["周りの音やにおいを警戒して様子を探っているとき", "ダンスの練習をしているとき", "お腹が痛いとき"], a: "周りの音やにおいを警戒して様子を探っているとき" },
+            { q: "ペットとして最も一般的で、体が大きめなこのハムスターは？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfV78FiapcMfPZikDbLAghny60iTDr-PO43TZ7i0opIg&s=10", c: ["ゴールデンハムスター", "ロボロフスキーハムスター", "チャイニーズハムスター"], a: "ゴールデンハムスター" }
+        ];
+
+        const normalQuiz = [
+            { q: "ハムスターの頬袋（ほおぶくろ）は、体のどのあたりまで伸びている？", c: ["腰（お尻の近く）のあたりまで", "首の付け根まで", "胸の前まで"], a: "腰（お尻の近く）のあたりまで" },
+            { q: "ハムスターは1晩で回し車をどのくらいの距離走ることがある？", c: ["約5〜10km（人間でいうフルマラソン並み）", "約100m", "約50km"], a: "約5〜10km（人間でいうフルマラソン並み）" },
+            { q: "ハムスターが自分の「フン」を食べる行動（食糞）をする理由は？", c: ["ビタミンB群などの大切な栄養をもう一度吸収するため", "エサと間違えているから", "ストレスでおかしくなっているから"], a: "ビタミンB群などの大切な栄養をもう一度吸収するため" },
+            { q: "ハムスターの視力はどのくらいと言われている？", c: ["とても悪く、数センチ〜十数センチ先しかぼんやり見えない", "人間と同じ1.0くらい", "望遠鏡のように遠くまでハッキリ見える"], a: "とても悪く、数センチ〜十数センチ先しかぼんやり見えない" },
+            { q: "冬場、室温が低くなりすぎるとハムスターが仮死状態のように動かなくなる危険な現象は？", c: ["疑似冬眠（ぎじとうみん）", "夏バテ", "金縛り"], a: "疑似冬眠（ぎじとうみん）" },
+            { q: "ハムスターの頬袋の「内側」はどうなっている？", c: ["唾液腺（だえきせん）がなく、乾燥している", "いつもヨダレでビショビショ", "毛がフサフサ生えている"], a: "唾液腺（だえきせん）がなく、乾燥している" },
+            { q: "「ジャンガリアンハムスター」の背中には、どんな特徴的な模様がある？", c: ["頭からお尻にかけて1本の黒い線（背線）がある", "水玉模様がある", "縞模様（シマシマ）がある"], a: "頭からお尻にかけて1本の黒い線（背線）がある" },
+            { q: "ハムスターの寿命は平均してどのくらい？", c: ["約2〜3年", "約10〜15年", "約6ヶ月"], a: "約2〜3年" },
+            { q: "ゴールデンハムスターの腰のあたりにある「黒いシミ」のようなものは何？", c: ["臭腺（しゅうせん・においを出す器官）", "ホクロ", "ケガの跡"], a: "臭腺（しゅうせん・においを出す器官）" },
+            { q: "目の上に白いマロ眉のような模様がある、世界最小のペットハムスターは？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbRHMYdyXft3dDNknbiDkwwDP7A9O7J-Rt2yUNa18nYw&s=10", c: ["ロボロフスキーハムスター", "キンクマハムスター", "キャンベルハムスター"], a: "ロボロフスキーハムスター" }
+        ];
+
+        const hardQuiz = [
+            { q: "ペットとして飼われているゴールデンハムスターの祖先は、1930年にどの国で発見された1匹のメスと子供たち？", c: ["シリア", "ロシア", "中国"], a: "シリア" },
+            { q: "ハムスターの歯は全部で何本ある？", c: ["16本", "28本", "32本"], a: "16本" },
+            { q: "ジャンガリアンハムスターの冬毛（ウィンターホワイト）は、日照時間が短くなると何色に変化する？", c: ["真っ白になる", "真っ黒になる", "金色になる"], a: "真っ白になる" },
+            { q: "ハムスターの妊娠期間は、哺乳類の中でも非常に短く約何日？", c: ["約16〜20日", "約60日", "約100日"], a: "約16〜20日" },
+            { q: "ゴールデンハムスターの人気カラー「キンクマ」は、もともと何という毛色の呼び名？", c: ["黒目クリーム（アプリコット）", "セーブル（焦げ茶色）", "シルバーグレー"], a: "黒目クリーム（アプリコット）" },
+            { q: "ハムスターが頬袋に詰めたエサを取り出すとき、どんな動きをする？", c: ["前足で頬を後ろから前へマッサージするように押し出す", "逆立ちして振り落とす", "くしゃみをして吹き飛ばす"], a: "前足で頬を後ろから前へマッサージするように押し出す" },
+            { q: "「チャイニーズハムスター」が他のペットハムスターと大きく違う外見の特徴は？", c: ["しっぽが2〜3cmと少し長く、ネズミに近い見た目をしている", "耳がうさぎのように長い", "体長が30cm以上ある"], a: "しっぽが2〜3cmと少し長く、ネズミに近い見た目をしている" },
+            { q: "ハムスターの心拍数（1分間に心臓が動く回数）はどのくらい？", c: ["約300〜500回", "約60〜80回（人間と同じ）", "約1,500回"], a: "約300〜500回" },
+            { q: "ハムスターの胃は、前胃（ぜんい）と腺胃（せんい）のいくつに分かれている？", c: ["2つ", "1つ", "4つ（牛と同じ）"], a: "2つ" },
+            { q: "ゴールデンハムスターの長毛種で、特にオスの腰の毛が長く伸びる種類は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJNphIzyiCtBpSKKbYC9LpfLmOIJCe_MLbxT9YxVwb0A&s=10", c: ["ロングヘアー（長毛種）", "サテンハムスター", "レックスハムスター"], a: "ロングヘアー（長毛種）" }
+        ];
+
+
+        let nowQuiz = []; 
+        let count = 0;    
+        let score = 0;
+        let userAnswers = [];    
+
+        function shuffle(array) {
+            const copy = [...array];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startEasy() {
+            nowQuiz = shuffle(easyQuiz); 
+            count = 0;
+            score = 0;
+            userAnswers = [];
+            document.getElementById("level-box").style.display = "none";
+            document.getElementById("level-info").style.display = "none";
+            document.getElementById("quiz-box").style.display = "block";
+            show();
+        }
+
+        function startNormal() {
+            nowQuiz = shuffle(normalQuiz); 
+            count = 0;
+            score = 0;
+            document.getElementById("level-box").style.display = "none";
+            document.getElementById("level-info").style.display = "none";
+            document.getElementById("quiz-box").style.display = "block";
+            show();
+        }
+
+        function startHard() {
+            nowQuiz = shuffle(hardQuiz);
+            count = 0; 
+            score = 0;
+            document.getElementById("level-box").style.display = "none";
+            document.getElementById("level-info").style.display = "none";
+            document.getElementById("quiz-box").style.display = "block";
+            show();
+        }
+
+        function show() {
+            document.getElementById("question").textContent = nowQuiz[count].q;
+
+            const imgElement = document.getElementById("quiz-image");
+            if (nowQuiz[count].img) {
+                imgElement.src = nowQuiz[count].img;
+                imgElement.style.display = "block";
+            } else {
+                imgElement.style.display = "none";
+            }
+
+            const choicesBox = document.getElementById("choices-box");
+            choicesBox.innerHTML = ""; 
+
+            let choices = nowQuiz[count].c;
+            if (choices[0] !== "○") {
+                choices = shuffle(choices);
+            }
+
+            for (let i = 0; i < choices.length; i++) {
+                const btn = document.createElement("button");
+                btn.textContent = choices[i];
+                btn.onclick = function() {
+                    check(choices[i]);
+                };
+                choicesBox.appendChild(btn);
+            }
+        }
+
+        function check(selectedText) {
+            const isCorrect = (selectedText === nowQuiz[count].a);
+            if (selectedText === nowQuiz[count].a) {
+                score = score + 1;
+            }
+
+            userAnswers.push({
+                question: nowQuiz[count].q,
+                selected: selectedText,
+                correct: nowQuiz[count].a,
+                isCorrect: isCorrect
+            });
+
+            count = count + 1;
+
+            if (count < nowQuiz.length) {
+                show();
+            } else {
+                document.getElementById("quiz-box").style.display = "none";
+                document.getElementById("result-box").style.display = "block";
+                document.getElementById("score-text").textContent = 
+                    nowQuiz.length + "問中 " + score + "問 正解！";
+                
+                const answerList = document.getElementById("answer-list");
+                answerList.innerHTML = "";
+
+                for (let i = 0; i < userAnswers.length; i++) {
+                    const item = userAnswers[i];
+                    const mark = item.isCorrect ? "⭕ 正解！" : "❌ 不正解";
+
+                    const div = document.createElement("div");
+                    div.style.borderBottom = "1px solid #ccc";
+                    div.style.padding = "10px 0";
+                    div.innerHTML = 
+                        "<p><strong>第" + (i + 1) + "問：" + mark + "</strong><br>" + item.question + "</p>" +
+                        "<p>あなたの答え：" + item.selected + "<br>" +
+                        "<span style='color: #d90429; font-weight: bold;'>正解：" + item.correct + "</span></p>";
+                        answerList.appendChild(div);
+                        let message = "";
+                            if (score === nowQuiz.length) {
+                                message = "👑 パーフェクト！あなたは完璧な動物マスターです！";
+                            } else if (score >= 7) {
+                                message = "🎉 素晴らしい！かなりの動物好きですね！";
+                            } else if (score >= 4) {
+                                message = "👍 まずまずの成績！あと少しで博士レベル！";
+                            } else {
+                                message = "🐾 惜しい！解説を読んで再挑戦してみよう！";
+                            }
+                            document.getElementById("rank-message").textContent = message;
+                }
+        }
+    }
+    </script>
 </body>    
 
 </html>
