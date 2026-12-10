@@ -49,17 +49,20 @@
         <p><strong>【上級】</strong> 獣医さんやマニアレベルの豆知識</p>
     </div>
     <div id="quiz-box">
+        <p id="progress-text" style="font-weight: bold; color: #2b9348;"></p>
         <img id="quiz-image" src="" alt="クイズ画像" style="max-width: 100%; max-height: 200px; display: none; margin: 0 auto 15px;">
         <p id="question">ここに問題が出る</p>
         <div id="choices-box"></div>
     </div>
-    <div id="result-box">
+        <div id="result-box">
         <h2>結果発表！</h2>
         <p id="score-text"></p>
+        <p id="time-text" style="font-weight: bold; color: #0077b6;"></p>
         <p id="rank-message" style="font-weight: bold; font-size: 18px; color: #2b9348;"></p>
         <div id="answer-list" style="text-align: left; margin-top: 20px;"></div>
         <button onclick="location.reload()">難易度選択に戻る</button>
     </div>
+
 
     <p><a href="index.html">戻る</a></p>
 
@@ -74,6 +77,11 @@
             { q: "うさぎを数えるときの日本の伝統的な数え方は？", c: ["1羽、2羽", "1匹、2匹", "1頭、2頭"], a: "1羽、2羽" },
             { q: "うさぎが自分の足の裏を舐めて顔を洗う可愛い仕草を何と呼ぶ？", c: ["うさぎ洗い（くしくし）", "うさぎダンス", "うさぎジャンプ"], a: "うさぎ洗い（くしくし）" },
             { q: "うさぎは人間のように「嘔吐（吐くこと）」ができる？", c: ["×（体の構造上、一度飲み込んだものを吐けない）", "○（食べ過ぎるとすぐに吐く）"], a: "×（体の構造上、一度飲み込んだものを吐けない）" },
+            { q: "うさぎの長い耳に、息を吹きかけたり引っ張ったりしてはいけない理由は？", c: ["耳にはたくさんの血管が通っていて非常にデリケートだから", "耳が伸びてしまうから", "くすぐったくて笑い止まらなくなるから"], a: "耳にはたくさんの血管が通っていて非常にデリケートだから" },
+            { q: "うさぎのしっぽは普段丸く見えるけど、実はどうなっている？", c: ["意外と長く（約5〜10cm）、普段は丸まっている", "本当にピンポン玉のように丸い骨が入っている", "季節によって生え変わる"], a: "意外と長く（約5〜10cm）、普段は丸まっている" },
+            { q: "うさぎがニンジンばかり食べすぎるとどうなる？", c: ["糖分が多くてお腹を壊したり太ったりする", "目が光るようになる", "毛がオレンジ色になる"], a: "糖分が多くてお腹を壊したり太ったりする" },
+            { q: "耳がピンと立っていて、世界で最も小さいうさぎの品種は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcBuLqd2ZSLZnQje_Yv8etuPRAtSeyS4eCZKgpWZGHDg&s=10", c: ["ネザーランドドワーフ", "ホーランドロップ", "フレミッシュジャイアント"], a: "ネザーランドドワーフ" },
+            { q: "この写真に写っている丸いものはどっち？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtBdsiUOX4ZWQS9HVHH2ZN--J8KWQUQFbc4cfZQS9bPA&s=10", c: ["うさぎのお尻", "雪見だいふく"], a: "うさぎのお尻" },
             { q: "耳が垂れているのが特徴の、このうさぎの種類は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqVEjNTUKQ1NakFKuVEwmIlFdvnEubbZcub0_mC6klNjsnxzsX_gS4rk_GOfKrukYuNFGfBxM-7Wum6hcG9nx1aXL-EepAzpTkjSOiF5P8yg&s=10", c: ["ホーランドロップ", "ネザーランドドワーフ", "ライオンヘッド"], a: "ホーランドロップ" }
         ];
 
@@ -87,6 +95,11 @@
             { q: "うさぎが安心しきって横向きにバタンと倒れて寝るポーズを何と呼ぶ？", c: ["ごめん寝・コテン寝", "へそ天", "丸まり寝"], a: "ごめん寝・コテン寝" },
             { q: "ピーターラビットのモデルになった、世界最小クラスのうさぎの品種は？", c: ["ネザーランドドワーフ", "フレミッシュジャイアント", "アンゴラウサギ"], a: "ネザーランドドワーフ" },
             { q: "うさぎの鼻がいつもピクピク動いているのはなぜ？", c: ["においを敏感に嗅ぎ取り、呼吸をするため", "寒くて震えているから", "歌を歌っているから"], a: "においを敏感に嗅ぎ取り、呼吸をするため" },
+            { q: "うさぎが人の周りを「ブーブー」と鼻を鳴らしながらグルグル回る行動の意味は？", c: ["「大好き！」「遊んで！」という求愛・親愛のサイン", "目が回って助けてほしいサイン", "縄張りから追い出そうとしている"], a: "「大好き！」「遊んで！」という求愛・親愛のサイン" },
+            { q: "うさぎは目を開けたまま寝ることがある？", c: ["○（敵にすぐ気づけるよう半目や開いたまま寝ることがある）", "×（必ず目をしっかり閉じて寝る）"], a: "○（敵にすぐ気づけるよう半目や開いたまま寝ることがある）" },
+            { q: "うさぎが汗をかく場所はどこ？", c: ["ほとんど汗をかかない（耳で熱を逃がす）", "足の裏の肉球", "おでこ"], a: "ほとんど汗をかかない（耳で熱を逃がす）" },
+            { q: "パンダのような白黒のツートンカラーが特徴のうさぎは？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSecnUtr2GhS9MCuwpzTFMl1VKAm2Vt-2ByqOznJV90EQ&s=10", c: ["ダッチ", "ヒマラヤン", "ロップイヤー"], a: "ダッチ" },
+            { q: "手触りがビロード（ベルベット）のように滑らかなこの品種は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMvySi2_dj9zg4M7SM6Uat5c2rPcBCmweAPhVyBDt71w&s=10", c: ["ミニレッキス", "ライオンヘッド", "アンゴラウサギ"], a: "ミニレッキス" },
             { q: "顔の周りにライオンのたてがみのような長い毛があるうさぎは？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_IWgHDzDYqKGxx1xmM3rADjGHN9cotLwzcjxPPx1UkA&s=10", c: ["ライオンヘッド", "ミニレッキス", "ダッチ"], a: "ライオンヘッド" }
         ];
 
@@ -100,56 +113,58 @@
             { q: "日本の「大久野島（おおくのしま）」のように、野生のうさぎがたくさん生息している島は何県にある？", c: ["広島県", "沖縄県", "北海道"], a: "広島県" },
             { q: "うさぎの骨は、体重の約何％と非常に軽く折れやすい？", c: ["約7〜8％（猫の半分ほど）", "約20％", "約35％"], a: "約7〜8％（猫の半分ほど）" },
             { q: "ベルベット（ビロード）のような極上の手触りの被毛を持つうさぎの品種は？", c: ["ミニレッキス", "ジャージーウーリー", "イングリッシュアンゴラ"], a: "ミニレッキス" },
+            { q: "うさぎが「盲腸便」を食べるのは、主にどの時間帯が多い？", c: ["夜中〜早朝にかけて（お尻に直接口をつけて食べる）", "お昼ごはんの直後", "夕方のお散歩のあと"], a: "夜中〜早朝にかけて（お尻に直接口をつけて食べる）" },
+            { q: "野生のアナウサギは普段どんな場所に住んでいる？", c: ["地面に複雑なトンネル（巣穴）を掘って集団で暮らす", "木の上に巣を作って暮らす", "川辺で単独で暮らす"], a: "地面に複雑なトンネル（巣穴）を掘って集団で暮らす" },
+            { q: "うさぎの視力は人間でいうとどのくらいと言われている？", c: ["約0.05〜0.1程度（動きにはとても敏感）", "約1.5〜2.0（遠くまでクッキリ見える）", "人間と同じ約1.0"], a: "約0.05〜0.1程度（動きにはとても敏感）" },
+            { q: "体重が7〜10kg以上にもなる、世界最大級の大型うさぎは？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfWmvkm7dL6yelskW5-T5CU1PwD0h9J183sHVkKw2XlQ&s=10", c: ["フレミッシュジャイアント", "ネザーランドドワーフ", "アメリカンファジーロップ"], a: "フレミッシュジャイアント" },
+            { q: "全身がぬいぐるみのようにフワフワの長毛で覆われた、毛糸にも使われる品種は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTchVp-sPjQf8PEmYAfw4yW0wfXAtwyrJugPuze5qptCA&s=10", c: ["イングリッシュアンゴラ", "ミニレッキス", "ダッチ"], a: "イングリッシュアンゴラ" },
             { q: "顔や耳、足先など体の末端だけが黒や茶色になる模様のうさぎは？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiDMgrXuS2EiGZt_4d_0Bt74QfFBmiM_3iYnBuWRIG8w&s=10", c: ["ヒマラヤン", "ダッチ", "ハーレクイン"], a: "ヒマラヤン" }
         ];
 
 
-        let nowQuiz = []; 
-        let count = 0;    
+        let nowQuiz = [];
+        let count = 0;
         let score = 0;
-        let userAnswers = [];    
+        let userAnswers = [];
+        let startTime = 0;
 
         function shuffle(array) {
-            const copy = [...array];
-            for (let i = copy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
-            }
-            return copy;
+        const copy = [...array];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
         }
 
         function startEasy() {
-            nowQuiz = shuffle(easyQuiz); 
-            count = 0;
-            score = 0;
-            userAnswers = [];
-            document.getElementById("level-box").style.display = "none";
-            document.getElementById("level-info").style.display = "none";
-            document.getElementById("quiz-box").style.display = "block";
-            show();
+        nowQuiz = shuffle(easyQuiz).slice(0, 10);
+        startGame();
         }
 
         function startNormal() {
-            nowQuiz = shuffle(normalQuiz); 
-            count = 0;
-            score = 0;
-            document.getElementById("level-box").style.display = "none";
-            document.getElementById("level-info").style.display = "none";
-            document.getElementById("quiz-box").style.display = "block";
-            show();
+        nowQuiz = shuffle(normalQuiz).slice(0, 10);
+        startGame();
         }
 
         function startHard() {
-            nowQuiz = shuffle(hardQuiz);
-            count = 0; 
-            score = 0;
-            document.getElementById("level-box").style.display = "none";
-            document.getElementById("level-info").style.display = "none";
-            document.getElementById("quiz-box").style.display = "block";
-            show();
+        nowQuiz = shuffle(hardQuiz).slice(0, 10);
+        startGame();
+        }
+
+        function startGame() {
+        count = 0;
+        score = 0;
+        userAnswers = [];
+        startTime = Date.now();
+        document.getElementById("level-box").style.display = "none";
+        document.getElementById("level-info").style.display = "none";
+        document.getElementById("quiz-box").style.display = "block";
+        show();
         }
 
         function show() {
+            document.getElementById("progress-text").textContent = "第" + (count + 1) + "問 / 全" + nowQuiz.length + "問";
             document.getElementById("question").textContent = nowQuiz[count].q;
 
             const imgElement = document.getElementById("quiz-image");
@@ -196,10 +211,12 @@
             if (count < nowQuiz.length) {
                 show();
             } else {
+                const elapsedTime = ((Date.now() - startTime) / 1000).toFixed(2);
                 document.getElementById("quiz-box").style.display = "none";
                 document.getElementById("result-box").style.display = "block";
                 document.getElementById("score-text").textContent = 
                     nowQuiz.length + "問中 " + score + "問 正解！";
+                document.getElementById("time-text").textContent = "クリアタイム：" + elapsedTime + "秒";
                 
                 const answerList = document.getElementById("answer-list");
                 answerList.innerHTML = "";

@@ -49,17 +49,20 @@
         <p><strong>【上級】</strong> 獣医さんやマニアレベルの豆知識</p>
     </div>
     <div id="quiz-box">
+        <p id="progress-text" style="font-weight: bold; color: #2b9348;"></p>
         <img id="quiz-image" src="" alt="クイズ画像" style="max-width: 100%; max-height: 200px; display: none; margin: 0 auto 15px;">
         <p id="question">ここに問題が出る</p>
         <div id="choices-box"></div>
     </div>
-    <div id="result-box">
+        <div id="result-box">
         <h2>結果発表！</h2>
         <p id="score-text"></p>
+        <p id="time-text" style="font-weight: bold; color: #0077b6;"></p>
         <p id="rank-message" style="font-weight: bold; font-size: 18px; color: #2b9348;"></p>
         <div id="answer-list" style="text-align: left; margin-top: 20px;"></div>
         <button onclick="location.reload()">難易度選択に戻る</button>
     </div>
+
 
     <p><a href="index.html">戻る</a></p>
 
@@ -74,6 +77,11 @@
             { q: "猫が自分の体をペロペロ舐める（毛づくろい）一番の理由は？", c: ["体を清潔に保ち、体温を調節するため", "お腹が空いているから", "飼い主のマネをしているから"], a: "体を清潔に保ち、体温を調節するため" },
             { q: "猫が狭いダンボール箱や袋に入りたがるのはなぜ？", c: ["敵から身を守れて安心するから", "暗闇で目を鍛えるため", "冬眠の準備をするため"], a: "敵から身を守れて安心するから" },
             { q: "猫の前足と後ろ足、指（肉球）の数が合計で多いのはどっち？", c: ["前足（5本）", "後ろ足（4本）", "どちらも同じ"], a: "前足（5本）" },
+            { q: "猫の肉球（にくきゅう）の主な役割はどれ？", c: ["足音を消して獲物に忍び寄る・ジャンプの衝撃を和らげる", "爪を隠しておくポケット", "お湯の温度を測るため"], a: "足音を消して獲物に忍び寄る・ジャンプの衝撃を和らげる" },
+            { q: "猫が獲物を捕まえたあと、わざわざ飼い主の枕元などに持ってくる理由は？", c: ["「狩りのやり方を教えてあげるよ」「プレゼントだよ」という気持ち", "飼い主に捨ててほしいから", "隠す場所を探しているから"], a: "「狩りのやり方を教えてあげるよ」「プレゼントだよ」という気持ち" },
+            { q: "猫がマタタビのにおいを嗅ぐとゴロゴロ転がって酔っ払ったようになるのはなぜ？", c: ["マタタビに含まれる成分が脳の神経を刺激するから", "本当にお酒の成分が入っているから", "くすぐったくて笑っているから"], a: "マタタビに含まれる成分が脳の神経を刺激するから" },
+            { q: "縞模様（シマシマ）と丸い顔が特徴の、アメリカ原産の大人気猫種は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe1ImIBCjJndyKocvfxxqkIURlayPZfaIrpiZMNkEW7A&s=10", c: ["アメリカンショートヘア", "スコティッシュフォールド", "ラグドール"], a: "アメリカンショートヘア" },
+            { q: "この写真に写っている丸くてこんがりしたものはどっち？", img: "https://i.pinimg.com/474x/9d/82/fd/9d82fd41f9de61c47a5c64f2dc982bbe.jpg", c: ["丸まって寝ている猫（アンモニャイト）", "焼きたてのクロワッサン"], a: "丸まって寝ている猫（アンモニャイト）" },
             { q: "耳が前に折れ曲がっているのが特徴のこの猫種は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-L5AQNPfRWX-rFzJB2i3oXiBu47ZBF4c__nNAK7GZkg&s=10", c: ["スコティッシュフォールド", "アメリカンショートヘア", "マンチカン"], a: "スコティッシュフォールド" }
         ];
 
@@ -87,6 +95,11 @@
             { q: "猫の汗腺（汗をかく場所）があるのはどこ？", c: ["肉球と鼻の頭", "背中とお腹", "耳の裏"], a: "肉球と鼻の頭" },
             { q: "猫が自分の顔や体を飼い主にスリスリと擦り付ける理由は？", c: ["自分のにおいをつけて「自分のもの（仲間）」とマーキングするため", "顔がかゆいから", "汚れを拭き取っているから"], a: "自分のにおいをつけて「自分のもの（仲間）」とマーキングするため" },
             { q: "猫の目が暗闇で光って見えるのは、目の奥にある何という反射板のおかげ？", c: ["タペタム", "メラニン", "コルネア"], a: "タペタム" },
+            { q: "猫がしっぽを太く膨らませて毛を逆立てているのはどんなとき？", c: ["驚いたり怖がったりして、体を大きく見せて威嚇しているとき", "寒くて凍えているとき", "とても眠たいとき"], a: "驚いたり怖がったりして、体を大きく見せて威嚇しているとき" },
+            { q: "猫が「香箱座り（こうばこずわり・前足を体の下に折りたたむ座り方）」をするのはどんな心理？", c: ["「ここは安全でリラックスできるな」と安心しているとき", "すぐに敵から逃げられるように構えているとき", "足がしびれているとき"], a: "「ここは安全でリラックスできるな」と安心しているとき" },
+            { q: "猫の目の「黒目（瞳孔）」が昼間は縦に細長くなり、暗い場所では丸く大きくなる理由は？", c: ["目に入る光の量を調節するため", "機嫌によって形が変わるから", "遠くのものにピントを合わせるため"], a: "目に入る光の量を調節するため" },
+            { q: "「ぬいぐるみ」という意味の名前を持ち、抱っこされるのが大好きな大型の長毛猫は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwQv0cJW5ByY2dgqP5bCEReE_yoa4lwlJ7JMCpQ1MQtw&s=10", c: ["ラグドール", "ロシアンブルー", "スフィンクス"], a: "ラグドール" },
+            { q: "クルンと後ろに反り返った耳が特徴的な猫種は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5qp8kos5EFXA0-Q-I4Jmg0KTXtnTikbdROUE6mGX1lA&s=10", c: ["アメリカンカール", "スコティッシュフォールド", "マンチカン"], a: "アメリカンカール" },
             { q: "手足が短く「猫界のダックスフンド」とも呼ばれる猫種は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxbob6RFjbAWWzZkT0uup-1UQk0MGClA_Efj8vSmEVog&s=10", c: ["マンチカン", "ロシアンブルー", "ペルシャ"], a: "マンチカン" }
         ];
 
@@ -100,56 +113,58 @@
             { q: "猫が「ニャー」と鳴いてコミュニケーションをとるのは主に誰に対して？", c: ["人間に対して（猫同士ではあまり鳴かない）", "他の猫に対して", "犬に対して"], a: "人間に対して（猫同士ではあまり鳴かない）" },
             { q: "猫の鎖骨（さこつ）はどうなっている？", c: ["退化して小さく、筋肉に埋まっている", "人間より太くて頑丈", "鎖骨は存在しない"], a: "退化して小さく、筋肉に埋まっている" },
             { q: "アロマオイル（精油）が猫にとって危険な理由は？", c: ["猫の肝臓では植物の成分を分解できず中毒を起こすから", "においが強すぎて鼻が麻痺するから", "毛が変色するから"], a: "猫の肝臓では植物の成分を分解できず中毒を起こすから" },
+            { q: "三毛猫（みけねこ）にオスがほとんど生まれない理由は？", c: ["毛色を決める遺伝子が「X染色体」にあり、オス（XY）には基本的に2色までしか出ないから", "オスの三毛猫は生まれた瞬間に毛色が変わるから", "メスしか生まれない品種だから"], a: "毛色を決める遺伝子が「X染色体」にあり、オス（XY）には基本的に2色までしか出ないから" },
+            { q: "猫の舌にある無数の小さなトゲ（糸状乳頭）は何という成分でできている？", c: ["ケラチン（人間の爪や髪の毛と同じ成分）", "カルシウム（骨と同じ成分）", "コラーゲン"], a: "ケラチン（人間の爪や髪の毛と同じ成分）" },
+            { q: "猫が「おしりトントン」をされると喜ぶ猫が多い理由は？", c: ["しっぽの付け根に神経が集中していて心地よい刺激になるから", "お腹の調子が良くなるから", "背中がかゆくて自分では掻けないから"], a: "しっぽの付け根に神経が集中していて心地よい刺激になるから" },
+            { q: "全身にほとんど毛がなく、シワの寄った皮膚が特徴の猫種は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH_4THqx2YU6vQv4OU8DYpYIKi17_61gVv295qAf4txA&s=10", c: ["スフィンクス", "シャム猫", "ペルシャ"], a: "スフィンクス" },
+            { q: "ヒョウのような美しいスポット模様を持ち、ヤマネコとイエネコの交配から生まれた猫種は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAblcHaBUc3z9na8imFId8vAOJOmGPgrJnF52N0g8ENQ&s=10", c: ["ベンガル", "オシキャット", "アビシニアン"], a: "ベンガル" },
             { q: "青みがかったグレーの被毛とエメラルドグリーンの目が特徴の猫種は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3hBxhc8qVvFsjJYCpjOvrCMDHAAtZivhZkUm4kh_8QA&s=10", c: ["ロシアンブルー", "シャルトリュー", "ブリティッシュショートヘア"], a: "ロシアンブルー" }
         ];
 
 
-        let nowQuiz = []; 
-        let count = 0;    
+        let nowQuiz = [];
+        let count = 0;
         let score = 0;
-        let userAnswers = [];    
+        let userAnswers = [];
+        let startTime = 0;
 
         function shuffle(array) {
-            const copy = [...array];
-            for (let i = copy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
-            }
-            return copy;
+        const copy = [...array];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
         }
 
         function startEasy() {
-            nowQuiz = shuffle(easyQuiz); 
-            count = 0;
-            score = 0;
-            userAnswers = [];
-            document.getElementById("level-box").style.display = "none";
-            document.getElementById("level-info").style.display = "none";
-            document.getElementById("quiz-box").style.display = "block";
-            show();
+        nowQuiz = shuffle(easyQuiz).slice(0, 10);
+        startGame();
         }
 
         function startNormal() {
-            nowQuiz = shuffle(normalQuiz); 
-            count = 0;
-            score = 0;
-            document.getElementById("level-box").style.display = "none";
-            document.getElementById("level-info").style.display = "none";
-            document.getElementById("quiz-box").style.display = "block";
-            show();
+        nowQuiz = shuffle(normalQuiz).slice(0, 10);
+        startGame();
         }
 
         function startHard() {
-            nowQuiz = shuffle(hardQuiz);
-            count = 0; 
-            score = 0;
-            document.getElementById("level-box").style.display = "none";
-            document.getElementById("level-info").style.display = "none";
-            document.getElementById("quiz-box").style.display = "block";
-            show();
+        nowQuiz = shuffle(hardQuiz).slice(0, 10);
+        startGame();
+        }
+
+        function startGame() {
+        count = 0;
+        score = 0;
+        userAnswers = [];
+        startTime = Date.now();
+        document.getElementById("level-box").style.display = "none";
+        document.getElementById("level-info").style.display = "none";
+        document.getElementById("quiz-box").style.display = "block";
+        show();
         }
 
         function show() {
+            document.getElementById("progress-text").textContent = "第" + (count + 1) + "問 / 全" + nowQuiz.length + "問";
             document.getElementById("question").textContent = nowQuiz[count].q;
 
             const imgElement = document.getElementById("quiz-image");
@@ -196,10 +211,12 @@
             if (count < nowQuiz.length) {
                 show();
             } else {
+                const elapsedTime = ((Date.now() - startTime) / 1000).toFixed(2);
                 document.getElementById("quiz-box").style.display = "none";
                 document.getElementById("result-box").style.display = "block";
                 document.getElementById("score-text").textContent = 
                     nowQuiz.length + "問中 " + score + "問 正解！";
+                document.getElementById("time-text").textContent = "クリアタイム：" + elapsedTime + "秒";
                 
                 const answerList = document.getElementById("answer-list");
                 answerList.innerHTML = "";

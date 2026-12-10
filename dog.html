@@ -1,235 +1,228 @@
 <html>
-
 <head>
-    <title>Animal Quiz</title>
-    <style>
-        /* ホームページの背景、レイアウト */
-        body {
-            margin: 0;
-            padding: 40px 20px;
-            background-color: #d8f3dc; 
-            color: #222222;
-            font-family: sans-serif;
-            text-align: center;
-        }
-
-        /* 難易度・クイズ・結果の3つの箱の共通設定 */
-        #level-box, #quiz-box, #result-box {
-            background-color: #ffffff;
-            padding: 20px;
-            max-width: 500px;
-            margin: 20px auto;
-        }
-
-        /* 最初はクイズ画面と結果画面を隠しておく */
-        #quiz-box, #result-box {
-            display: none;
-        }
-
-        button {
-            padding: 10px 20px;
-            margin: 5px;
-            font-size: 16px;
-            min-width: 80px;
-        }
-    </style>
+  <title>Animal Quiz</title>
+  <style>
+    body { margin: 0; padding: 40px 20px; background-color: #d8f3dc; color: #222222; font-family: sans-serif; text-align: center; }
+    #level-box, #quiz-box, #result-box { background-color: #ffffff; padding: 20px; max-width: 500px; margin: 20px auto; }
+    #quiz-box, #result-box { display: none; }
+    button { padding: 10px 20px; margin: 5px; font-size: 16px; min-width: 80px; }
+  </style>
 </head>
-
 <body>
-    <h1>犬のクイズ</h1>
-    <div id="level-box">
-        <p>難易度を選んでね</p>
-        <button onclick="startEasy()">初級</button>
-        <button onclick="startNormal()">中級</button>
-        <button onclick="startHard()">上級</button>
-    </div>
-    <div id="level-info">
-        <p><strong>【初級】</strong> 誰でも知っている基本や可愛い雑学</p>
-        <p><strong>【中級】</strong> 飼っている人ならわかる仕草や習性</p>
-        <p><strong>【上級】</strong> 獣医さんやマニアレベルの豆知識</p>
-    </div>
-    <div id="quiz-box">
-        <img id="quiz-image" src="" alt="クイズ画像" style="max-width: 100%; max-height: 200px; display: none; margin: 0 auto 15px;">
-        <p id="question">ここに問題が出る</p>
-        <div id="choices-box"></div>
-    </div>
-    <div id="result-box">
-        <h2>結果発表！</h2>
-        <p id="score-text"></p>
-        <p id="rank-message" style="font-weight: bold; font-size: 18px; color: #2b9348;"></p>
-        <div id="answer-list" style="text-align: left; margin-top: 20px;"></div>
-        <button onclick="location.reload()">難易度選択に戻る</button>
-    </div>
+  <h1>犬のクイズ</h1>
+  <div id="level-box">
+    <p>難易度を選んでね</p>
+    <button onclick="startEasy()">初級</button>
+    <button onclick="startNormal()">中級</button>
+    <button onclick="startHard()">上級</button>
+  </div>
+  <div id="level-info">
+    <p><strong>【初級】</strong> 誰でも知っている基本や可愛い雑学</p>
+    <p><strong>【中級】</strong> 飼っている人ならわかる仕草や習性</p>
+    <p><strong>【上級】</strong> 獣医さんやマニアレベルの豆知識</p>
+  </div>
+  <div id="quiz-box">
+    <p id="progress-text" style="font-weight: bold; color: #2b9348;"></p>
+    <img id="quiz-image" src="" alt="クイズ画像" style="max-width: 100%; max-height: 200px; display: none; margin: 0 auto 15px;">
+    <p id="question">ここに問題が出る</p>
+    <div id="choices-box"></div>
+  </div>
+  <div id="result-box">
+    <h2>結果発表！</h2>
+    <p id="score-text"></p>
+    <p id="time-text" style="font-weight: bold; color: #0077b6;"></p>
+    <p id="rank-message" style="font-weight: bold; font-size: 18px; color: #2b9348;"></p>
+    <div id="answer-list" style="text-align: left; margin-top: 20px;"></div>
+    <button onclick="location.reload()">難易度選択に戻る</button>
+  </div>
+  <p><a href="index.html">戻る</a></p>
 
-    <p><a href="index.html">戻る</a></p>
+  <script>
+    const easyQuiz = [
+      { q: "犬は汗をかくとき全身から汗が出る？", c: ["○", "×"], a: "×" },
+      { q: "犬が食べちゃダメなのは？", c: ["りんご", "チョコ", "さつまいも"], a: "チョコ" },
+      { q: "犬の祖先と言われている動物は？", c: ["キツネ", "オオカミ", "タヌキ", "クマ"], a: "オオカミ" },
+      { q: "犬が嬉しいときによくする仕草は？", c: ["しっぽを振る", "耳をペタンと倒す", "歯をむき出す"], a: "しっぽを振る" },
+      { q: "犬の鼻がいつも湿っている一番の理由は？", c: ["においを嗅ぎやすくするため", "風邪をひいているから", "汗をかいているから"], a: "においを嗅ぎやすくするため" },
+      { q: "人間と比べて、犬が特に優れている感覚はどれ？", c: ["嗅覚（におい）", "視力（色の見分け）", "味覚（味の濃さ）"], a: "嗅覚（におい）" },
+      { q: "日本の天然記念物に指定されている日本犬はどれ？", c: ["柴犬", "チワワ", "トイプードル", "ダックスフンド"], a: "柴犬" },
+      { q: "犬の赤ちゃんが生まれたばかりのとき、目は開いている？", c: ["○", "×"], a: "×" },
+      { q: "犬が自分のしっぽを追いかけてグルグル回るのはなぜ？", c: ["遊んでいる・退屈しのぎ", "お腹が空いている", "眠たい"], a: "遊んでいる・退屈しのぎ" },
+      { q: "犬が散歩のあとにハァハァと舌を出して息をする一番の理由は？", c: ["体温を下げるため", "喉が渇いて怒っているから", "歌をうたっているから"], a: "体温を下げるため" },
+      { q: "「忠犬ハチ公」として渋谷駅で飼い主を待ち続けた犬の犬種は？", c: ["秋田犬", "柴犬", "北海道犬"], a: "秋田犬" },
+      { q: "犬が飼い主の顔や口元をペロペロ舐める主な理由は？", c: ["「大好き！」「甘えたい」という愛情表現", "顔が汚れているから", "味見をしているから"], a: "「大好き！」「甘えたい」という愛情表現" },
+      { q: "犬の耳は人間と比べてどのくらい遠くの音まで聞こえる？", c: ["人間の約4倍遠くの音", "人間とほぼ同じ", "人間の半分くらい"], a: "人間の約4倍遠くの音" },
+      { q: "アニメ『スヌーピー』のモデルになっている犬種はどれ？", c: ["ビーグル", "ダルメシアン", "パグ"], a: "ビーグル" },
+      { q: "この写真の犬種はどれ？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgzgl9uDYnJuqAMvjAgq0f6KsCEnOKNaRNJXpcmEMiLw&s=10", c: ["柴犬", "秋田犬", "コーギー"], a: "柴犬" },
+      { q: "世界一小さな犬種としてギネス記録にもなっているこの犬は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4OxMDB86y28K7VchPNIplEmGWr5nGnnjKEpLzekHXuA&s=10", c: ["チワワ", "ポメラニアン", "パピヨン"], a: "チワワ" },
+      { q: "優しい性格で盲導犬としても大活躍するこの大型犬は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgqXW3jlz_p-vq1B4_IvYS5pgDiu4kUoG3S1iFNHYVnA&s=10", c: ["ゴールデン・レトリバー", "ラブラドール・レトリバー", "ボーダー・コリー"], a: "ゴールデン・レトリバー" },
+      { q: "この写真に写っているものはどっち？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIB3Z-OTG0qqgasU9eKy433oDVcDU5cbi6z6h9kV1bkw&s=10", c: ["コーギーのお尻", "焼きたての食パン"], a: "コーギーのお尻" }
 
-    <script>
-        const easyQuiz = [
-            { q: "犬は汗をかくとき全身から汗が出る？", c: ["○", "×"], a: "×" },
-            { q: "犬が食べちゃダメなのは？", c: ["りんご", "チョコ", "さつまいも"], a: "チョコ" },
-            { q: "犬の祖先と言われている動物は？", c: ["キツネ", "オオカミ", "タヌキ", "クマ"], a: "オオカミ" },
-            { q: "犬が嬉しいときによくする仕草は？", c: ["しっぽを振る", "耳をペタンと倒す", "歯をむき出す"], a: "しっぽを振る" },
-            { q: "犬の鼻がいつも湿っている一番の理由は？", c: ["においを嗅ぎやすくするため", "風邪をひいているから", "汗をかいているから"], a: "においを嗅ぎやすくするため" },
-            { q: "人間と比べて、犬が特に優れている感覚はどれ？", c: ["嗅覚（におい）", "視力（色の見分け）", "味覚（味の濃さ）"], a: "嗅覚（におい）" },
-            { q: "日本の天然記念物に指定されている日本犬はどれ？", c: ["柴犬", "チワワ", "トイプードル", "ダックスフンド"], a: "柴犬" },
-            { q: "犬の赤ちゃんが生まれたばかりのとき、目は開いている？", c: ["○", "×"], a: "×" },
-            { q: "犬が自分のしっぽを追いかけてグルグル回るのはなぜ？", c: ["遊んでいる・退屈しのぎ", "お腹が空いている", "眠たい"], a: "遊んでいる・退屈しのぎ" },
-            { q: "この写真の犬種はどれ？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgzgl9uDYnJuqAMvjAgq0f6KsCEnOKNaRNJXpcmEMiLw&s=10", c: ["柴犬", "秋田犬", "コーギー"], a: "柴犬" }
-        ];
+    ];
 
-        const normalQuiz = [
-            { q: "犬の平熱は人間より高い？", c: ["○", "×"], a: "○" },
-            { q: "犬の汗腺（汗が出る場所）が集中しているのはどこ？", c: ["背中", "お腹", "肉球"], a: "肉球" },
-            { q: "犬が見分けにくい色はどれ？", c: ["青色", "黄色", "赤色"], a: "赤色" },
-            { q: "犬が眠る前にベッドや床をカリカリと引っ掻く理由は？", c: ["寝床を整える野生の本能", "爪を研いでいる", "ストレスが溜まっている"], a: "寝床を整える野生の本能" },
-            { q: "犬が人間の「あくび」を見てつられてあくびをするのはなぜ？", c: ["飼い主に共感しているから", "酸素が足りないから", "威嚇しているから"], a: "飼い主に共感しているから" },
-            { q: "犬のヒゲ（触毛）にはどんな役割がある？", c: ["空気の流れや障害物を感知する", "体温を調節する", "食べ物の味を感じる"], a: "空気の流れや障害物を感知する" },
-            { q: "「パピー」とはどんな犬のこと？", c: ["子犬", "老犬", "大型犬"], a: "子犬" },
-            { q: "犬が「プレイバウ（お尻を高く上げて前足を伸ばすポーズ）」をする意味は？", c: ["「一緒に遊ぼう！」のサイン", "「あっちへ行け！」の威嚇", "「お腹が痛い」のサイン"], a: "「一緒に遊ぼう！」のサイン" },
-            { q: "犬に玉ねぎを与えてはいけない理由は？", c: ["血液の成分（赤血球）が壊れるから", "喉に詰まりやすいから", "太りやすくなるから"], a: "血液の成分（赤血球）が壊れるから" },
-            { q: "足が短く胴が長い、この牧羊犬の犬種は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLe8sowilV_uDLGy9Y3ijKqVEwyY2QluyJkHtKVmJLjw&s=10", c: ["ウェルシュ・コーギー", "ミニチュア・ダックスフンド", "ビーグル"], a: "ウェルシュ・コーギー" }
-        ];
+    const normalQuiz = [
+      { q: "犬の平熱は人間より高い？", c: ["○", "×"], a: "○" },
+      { q: "犬の汗腺（汗が出る場所）が集中しているのはどこ？", c: ["背中", "お腹", "肉球"], a: "肉球" },
+      { q: "犬が見分けにくい色はどれ？", c: ["青色", "黄色", "赤色"], a: "赤色" },
+      { q: "犬が眠る前にベッドや床をカリカリと引っ掻く理由は？", c: ["寝床を整える野生の本能", "爪を研いでいる", "ストレスが溜まっている"], a: "寝床を整える野生の本能" },
+      { q: "犬が人間の「あくび」を見てつられてあくびをするのはなぜ？", c: ["飼い主に共感しているから", "酸素が足りないから", "威嚇しているから"], a: "飼い主に共感しているから" },
+      { q: "犬のヒゲ（触毛）にはどんな役割がある？", c: ["空気の流れや障害物を感知する", "体温を調節する", "食べ物の味を感じる"], a: "空気の流れや障害物を感知する" },
+      { q: "「パピー」とはどんな犬のこと？", c: ["子犬", "老犬", "大型犬"], a: "子犬" },
+      { q: "犬が「プレイバウ（お尻を高く上げて前足を伸ばすポーズ）」をする意味は？", c: ["「一緒に遊ぼう！」のサイン", "「あっちへ行け！」の威嚇", "「お腹が痛い」のサイン"], a: "「一緒に遊ぼう！」のサイン" },
+      { q: "犬に玉ねぎを与えてはいけない理由は？", c: ["血液の成分（赤血球）が壊れるから", "喉に詰まりやすいから", "太りやすくなるから"], a: "血液の成分（赤血球）が壊れるから" },
+      { q: "犬が叱られているときなどに、わざと「あくび」をする理由は？", c: ["自分や相手を落ち着かせようとしているから", "話がつまらなくて眠いから", "反抗しているから"], a: "自分や相手を落ち着かせようとしているから" },
+      { q: "犬がお腹を見せて仰向けにゴロンと寝転がる「ヘソ天」の心理は？", c: ["「安心しているよ」「敵意はないよ」のサイン", "お腹が痛くて苦しんでいる", "背中がかゆいから"], a: "「安心しているよ」「敵意はないよ」のサイン" },
+      { q: "犬がウンチをする前にその場でクルクル回る理由として有力なのは？", c: ["地球の磁場（南北）を感じて方向を合わせている", "目を回して気合を入れている", "草を踏み固めている"], a: "地球の磁場（南北）を感じて方向を合わせている" },
+      { q: "犬のしっぽが「左側」に大きく振られているとき、どんな感情が強い？", c: ["警戒・不安を感じている", "最高に嬉しい・ワクワクしている", "眠たい"], a: "警戒・不安を感じている" },
+      { q: "人間でいう「1歳」の犬は、人間の年齢に換算すると約何歳くらい？", c: ["約15〜17歳（高校生くらい）", "約5歳（幼稚園児くらい）", "約30歳（大人）"], a: "約15〜17歳（高校生くらい）" },
+      { q: "足が短く胴が長い、この牧羊犬の犬種は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLe8sowilV_uDLGy9Y3ijKqVEwyY2QluyJkHtKVmJLjw&s=10", c: ["ウェルシュ・コーギー", "ミニチュア・ダックスフンド", "ビーグル"], a: "ウェルシュ・コーギー" },
+      { q: "白い毛に黒い水玉模様が特徴の、映画『101匹わんちゃん』でも有名な犬種は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGvV6J0eimJa8S-5EkLaF2PZXC4CORnP-wh-iHITghUA&s=10", c: ["ダルメシアン", "イングリッシュ・セター", "グレート・デーン"], a: "ダルメシアン" },
+      { q: "ソリを引く犬として活躍する、オオカミのような見た目と青い目が特徴の犬種は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkgyqK7WB8i8CxBnDxJvxh5Tkp7_EGBvg5MYOTKcHFSw&s=10", c: ["シベリアン・ハスキー", "アラスカン・マラミュート", "サモエド"], a: "シベリアン・ハスキー" }
+    ];
 
-        const hardQuiz = [
-            { q: "犬の鼻の模様（鼻紋）は、人間の指紋と同じように1頭ずつすべて違う？", c: ["○", "×"], a: "○" },
-            { q: "成犬の歯は全部で何本ある？", c: ["28本", "32本", "42本"], a: "42本" },
-            { q: "日本犬（天然記念物指定の6犬種）に含まれないのはどれ？", c: ["柴犬", "秋田犬", "土佐犬", "紀州犬"], a: "土佐犬" },
-            { q: "犬の前足にある、地面につかない親指のような爪の名前は？", c: ["狼爪（ろうそう）", "副爪（ふくそう）", "距爪（きょそう）"], a: "狼爪（ろうそう）" },
-            { q: "犬の視力は人間でいうとどのくらいと言われている？", c: ["0.1〜0.3程度", "0.7〜1.0程度", "2.0以上"], a: "0.1〜0.3程度" },
-            { q: "世界一背が高い犬種としてギネス記録を持つことが多いのは？", c: ["グレート・デーン", "セント・バーナード", "シベリアン・ハスキー"], a: "グレート・デーン" },
-            { q: "「吠えない犬」として知られるアフリカ原産の犬種は？", c: ["バセンジー", "ボルゾイ", "サルーキ"], a: "バセンジー" },
-            { q: "犬の嗅覚は人間の何倍〜何倍と言われている？", c: ["約1,000倍〜1億倍", "約10倍〜50倍", "約100倍〜500倍"], a: "約1,000倍〜1億倍" },
-            { q: "犬が頭をコテンと傾げる（首をかしげる）主な理由として有力なのは？", c: ["音の出どころや人間の口元をよく見ようとしている", "首が凝っている", "眠気を我慢している"], a: "音の出どころや人間の口元をよく見ようとしている" },
-            { q: "舌が青黒いのが特徴の中国原産の犬種は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIxsDtl_kr_YGQcT2V1uZeCl4HNj7qB1u_H3mp7-7AOw&s=10", c: ["チャウチャウ", "シャー・ペイ", "ペキニーズ"], a: "チャウチャウ" }
-        ];
+    const hardQuiz = [
+      { q: "犬の鼻の模様（鼻紋）は、人間の指紋と同じように1頭ずつすべて違う？", c: ["○", "×"], a: "○" },
+      { q: "成犬の歯は全部で何本ある？", c: ["28本", "32本", "42本"], a: "42本" },
+      { q: "日本犬（天然記念物指定の6犬種）に含まれないのはどれ？", c: ["柴犬", "秋田犬", "土佐犬", "紀州犬"], a: "土佐犬" },
+      { q: "犬の前足にある、地面につかない親指のような爪の名前は？", c: ["狼爪（ろうそう）", "副爪（ふくそう）", "距爪（きょそう）"], a: "狼爪（ろうそう）" },
+      { q: "犬の視力は人間でいうとどのくらいと言われている？", c: ["0.1〜0.3程度", "0.7〜1.0程度", "2.0以上"], a: "0.1〜0.3程度" },
+      { q: "世界一背が高い犬種としてギネス記録を持つことが多いのは？", c: ["グレート・デーン", "セント・バーナード", "シベリアン・ハスキー"], a: "グレート・デーン" },
+      { q: "「吠えない犬」として知られるアフリカ原産の犬種は？", c: ["バセンジー", "ボルゾイ", "サルーキ"], a: "バセンジー" },
+      { q: "犬の嗅覚は人間の何倍〜何倍と言われている？", c: ["約1,000倍〜1億倍", "約10倍〜50倍", "約100倍〜500倍"], a: "約1,000倍〜1億倍" },
+      { q: "犬が頭をコテンと傾げる（首をかしげる）主な理由として有力なのは？", c: ["音の出どころや人間の口元をよく見ようとしている", "首が凝っている", "眠気を我慢している"], a: "音の出どころや人間の口元をよく見ようとしている" },
+      { q: "プードルの特徴的なカット（手足や腰に毛を残すスタイル）のもともとの目的は？", c: ["冷たい水の中で泳ぐとき、関節や心臓を冷やさないため", "おしゃれな貴族に見せるため", "ライオンに似せて敵を威嚇するため"], a: "冷たい水の中で泳ぐとき、関節や心臓を冷やさないため" },
+      { q: "世界最速の犬種と言われ、時速70km以上で走ることができるのは？", c: ["グレイハウンド", "ボーダー・コリー", "ドーベルマン"], a: "グレイハウンド" },
+      { q: "犬の血液型は全部で何種類以上あると言われている？", c: ["13種類以上", "4種類（A・B・O・AB）", "2種類"], a: "13種類以上" },
+      { q: "ダックスフンドの「ダックス」とはドイツ語でどんな動物のこと？", c: ["アナグマ", "ウサギ", "キツネ"], a: "アナグマ" },
+      { q: "犬が夢を見ているときによくする仕草はどれ？", c: ["寝ながら足をピクピク動かしたり、小さく吠えたりする", "目を開けたまま寝る", "しっぽをピンと立てる"], a: "寝ながら足をピクピク動かしたり、小さく吠えたりする" },
+      { q: "舌が青黒いのが特徴の中国原産の犬種は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIxsDtl_kr_YGQcT2V1uZeCl4HNj7qB1u_H3mp7-7AOw&s=10", c: ["チャウチャウ", "シャー・ペイ", "ペキニーズ"], a: "チャウチャウ" },
+      { q: "ロシア貴族に愛された、細長い顔と優雅な長毛が特徴の超大型犬は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-X8lby0ezpj0IkPsecaYX74F2ni-jaupaoO0Vuo8E5Q&s=10", c: ["ボルゾイ", "アフガン・ハウンド", "サルーキ"], a: "ボルゾイ" },
+      { q: "モップのようなドレッドヘアの被毛を持つ、ハンガリー原産の牧羊犬は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtvT6IdqT_RfzCAEoojp6arnl6l50PvCZtGRpuplueOg&s=10", c: ["コモンドール", "プーリー", "オールド・イングリッシュ・シープドッグ"], a: "コモンドール" }
 
-        let nowQuiz = []; 
-        let count = 0;    
-        let score = 0;
-        let userAnswers = [];    
+    ];
 
-        function shuffle(array) {
-            const copy = [...array];
-            for (let i = copy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
-            }
-            return copy;
-        }
+    let nowQuiz = [];
+    let count = 0;
+    let score = 0;
+    let userAnswers = [];
+    let startTime = 0;
 
-        function startEasy() {
-            nowQuiz = shuffle(easyQuiz); 
-            count = 0;
-            score = 0;
-            userAnswers = [];
-            document.getElementById("level-box").style.display = "none";
-            document.getElementById("level-info").style.display = "none";
-            document.getElementById("quiz-box").style.display = "block";
-            show();
-        }
-
-        function startNormal() {
-            nowQuiz = shuffle(normalQuiz); 
-            count = 0;
-            score = 0;
-            document.getElementById("level-box").style.display = "none";
-            document.getElementById("level-info").style.display = "none";
-            document.getElementById("quiz-box").style.display = "block";
-            show();
-        }
-
-        function startHard() {
-            nowQuiz = shuffle(hardQuiz);
-            count = 0; 
-            score = 0;
-            document.getElementById("level-box").style.display = "none";
-            document.getElementById("level-info").style.display = "none";
-            document.getElementById("quiz-box").style.display = "block";
-            show();
-        }
-
-        function show() {
-            document.getElementById("question").textContent = nowQuiz[count].q;
-
-            const imgElement = document.getElementById("quiz-image");
-            if (nowQuiz[count].img) {
-                imgElement.src = nowQuiz[count].img;
-                imgElement.style.display = "block";
-            } else {
-                imgElement.style.display = "none";
-            }
-
-            const choicesBox = document.getElementById("choices-box");
-            choicesBox.innerHTML = ""; 
-
-            let choices = nowQuiz[count].c;
-            if (choices[0] !== "○") {
-                choices = shuffle(choices);
-            }
-
-            for (let i = 0; i < choices.length; i++) {
-                const btn = document.createElement("button");
-                btn.textContent = choices[i];
-                btn.onclick = function() {
-                    check(choices[i]);
-                };
-                choicesBox.appendChild(btn);
-            }
-        }
-
-        function check(selectedText) {
-            const isCorrect = (selectedText === nowQuiz[count].a);
-            if (selectedText === nowQuiz[count].a) {
-                score = score + 1;
-            }
-
-            userAnswers.push({
-                question: nowQuiz[count].q,
-                selected: selectedText,
-                correct: nowQuiz[count].a,
-                isCorrect: isCorrect
-            });
-
-            count = count + 1;
-
-            if (count < nowQuiz.length) {
-                show();
-            } else {
-                document.getElementById("quiz-box").style.display = "none";
-                document.getElementById("result-box").style.display = "block";
-                document.getElementById("score-text").textContent = 
-                    nowQuiz.length + "問中 " + score + "問 正解！";
-                
-                const answerList = document.getElementById("answer-list");
-                answerList.innerHTML = "";
-
-                for (let i = 0; i < userAnswers.length; i++) {
-                    const item = userAnswers[i];
-                    const mark = item.isCorrect ? "⭕ 正解！" : "❌ 不正解";
-
-                    const div = document.createElement("div");
-                    div.style.borderBottom = "1px solid #ccc";
-                    div.style.padding = "10px 0";
-                    div.innerHTML = 
-                        "<p><strong>第" + (i + 1) + "問：" + mark + "</strong><br>" + item.question + "</p>" +
-                        "<p>あなたの答え：" + item.selected + "<br>" +
-                        "<span style='color: #d90429; font-weight: bold;'>正解：" + item.correct + "</span></p>";
-                    answerList.appendChild(div);
-                    let message = "";
-                            if (score === nowQuiz.length) {
-                                message = "👑 パーフェクト！あなたは完璧な動物マスターです！";
-                            } else if (score >= 7) {
-                                message = "🎉 素晴らしい！かなりの動物好きですね！";
-                            } else if (score >= 4) {
-                                message = "👍 まずまずの成績！あと少しで博士レベル！";
-                            } else {
-                                message = "🐾 惜しい！解説を読んで再挑戦してみよう！";
-                            }
-                            document.getElementById("rank-message").textContent = message;
-                }
-        }
+    function shuffle(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
     }
-    </script>
-</body>    
 
+    function startEasy() {
+      nowQuiz = shuffle(easyQuiz).slice(0, 10);
+      startGame();
+    }
+
+    function startNormal() {
+      nowQuiz = shuffle(normalQuiz).slice(0, 10);
+      startGame();
+    }
+
+    function startHard() {
+      nowQuiz = shuffle(hardQuiz).slice(0, 10);
+      startGame();
+    }
+
+    function startGame() {
+      count = 0;
+      score = 0;
+      userAnswers = [];
+      startTime = Date.now();
+      document.getElementById("level-box").style.display = "none";
+      document.getElementById("level-info").style.display = "none";
+      document.getElementById("quiz-box").style.display = "block";
+      show();
+    }
+
+    function show() {
+      document.getElementById("progress-text").textContent = "第" + (count + 1) + "問 / 全" + nowQuiz.length + "問";
+      document.getElementById("question").textContent = nowQuiz[count].q;
+      const imgElement = document.getElementById("quiz-image");
+      if (nowQuiz[count].img) {
+        imgElement.src = nowQuiz[count].img;
+        imgElement.style.display = "block";
+      } else {
+        imgElement.style.display = "none";
+      }
+
+      const choicesBox = document.getElementById("choices-box");
+      choicesBox.innerHTML = "";
+      let choices = nowQuiz[count].c;
+      if (choices[0] !== "○") {
+        choices = shuffle(choices);
+      }
+
+      for (let i = 0; i < choices.length; i++) {
+        const btn = document.createElement("button");
+        btn.textContent = choices[i];
+        btn.onclick = function() {
+          check(choices[i]);
+        };
+        choicesBox.appendChild(btn);
+      }
+    }
+
+    function check(selectedText) {
+      const isCorrect = (selectedText === nowQuiz[count].a);
+      if (isCorrect) {
+        score = score + 1;
+      }
+
+      userAnswers.push({
+        question: nowQuiz[count].q,
+        selected: selectedText,
+        correct: nowQuiz[count].a,
+        isCorrect: isCorrect
+      });
+
+      count = count + 1;
+
+      if (count < nowQuiz.length) {
+        show();
+      } else {
+        const elapsedTime = ((Date.now() - startTime) / 1000).toFixed(2);
+
+        document.getElementById("quiz-box").style.display = "none";
+        document.getElementById("result-box").style.display = "block";
+        document.getElementById("score-text").textContent = nowQuiz.length + "問中 " + score + "問 正解！";
+        document.getElementById("time-text").textContent = "クリアタイム：" + elapsedTime + "秒";
+
+        const answerList = document.getElementById("answer-list");
+        answerList.innerHTML = "";
+
+        for (let i = 0; i < userAnswers.length; i++) {
+          const item = userAnswers[i];
+          const mark = item.isCorrect ? "⭕ 正解！" : "❌ 不正解";
+          const div = document.createElement("div");
+          div.style.borderBottom = "1px solid #ccc";
+          div.style.padding = "10px 0";
+          div.innerHTML = "<p><strong>第" + (i + 1) + "問：" + mark + "</strong><br>" + item.question + "</p>" +
+                          "<p>あなたの答え：" + item.selected + "<br>" +
+                          "<span style='color: #d90429; font-weight: bold;'>正解：" + item.correct + "</span></p>";
+          answerList.appendChild(div);
+        }
+
+        let message = "";
+        if (score === nowQuiz.length) {
+          message = "👑 パーフェクト！あなたは完璧な動物マスターです！";
+        } else if (score >= 7) {
+          message = "🎉 素晴らしい！かなりの動物好きですね！";
+        } else if (score >= 4) {
+          message = "👍 まずまずの成績！あと少しで博士レベル！";
+        } else {
+          message = "🐾 惜しい！解説を読んで再挑戦してみよう！";
+        }
+        document.getElementById("rank-message").textContent = message;
+      }
+    }
+  </script>
+</body>
 </html>

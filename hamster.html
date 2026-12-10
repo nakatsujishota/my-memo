@@ -49,17 +49,20 @@
         <p><strong>【上級】</strong> 獣医さんやマニアレベルの豆知識</p>
     </div>
     <div id="quiz-box">
+        <p id="progress-text" style="font-weight: bold; color: #2b9348;"></p>
         <img id="quiz-image" src="" alt="クイズ画像" style="max-width: 100%; max-height: 200px; display: none; margin: 0 auto 15px;">
         <p id="question">ここに問題が出る</p>
         <div id="choices-box"></div>
     </div>
-    <div id="result-box">
+        <div id="result-box">
         <h2>結果発表！</h2>
         <p id="score-text"></p>
+        <p id="time-text" style="font-weight: bold; color: #0077b6;"></p>
         <p id="rank-message" style="font-weight: bold; font-size: 18px; color: #2b9348;"></p>
         <div id="answer-list" style="text-align: left; margin-top: 20px;"></div>
         <button onclick="location.reload()">難易度選択に戻る</button>
     </div>
+
 
     <p><a href="index.html">戻る</a></p>
 
@@ -74,6 +77,11 @@
             { q: "英語の「hamster（ハムスター）」の語源となったドイツ語の意味は？", c: ["ためこむ・買いだめする", "小さく走る", "夜に歌う"], a: "ためこむ・買いだめする" },
             { q: "ハムスターの前歯は一生伸び続ける？", c: ["○", "×"], a: "○" },
             { q: "ハムスターが後ろ足だけで立ち上がって辺りをキョロキョロするのはどんなとき？", c: ["周りの音やにおいを警戒して様子を探っているとき", "ダンスの練習をしているとき", "お腹が痛いとき"], a: "周りの音やにおいを警戒して様子を探っているとき" },
+            { q: "ハムスターを2匹以上同じケージで飼ってはいけない一番の理由は？", c: ["縄張り意識が強く、激しいケンカをしてしまうから", "エサを取り合って太るから", "歌を歌ってうるさくなるから"], a: "縄張り意識が強く、激しいケンカをしてしまうから" },
+            { q: "ハムスターが人間の顔や手を「ペロペロ」と舐めることがあるのはなぜ？", c: ["汗の塩分を舐めている・においを確かめているから", "人間を食べようとしているから", "歯を磨いているから"], a: "汗の塩分を舐めている・においを確かめているから" },
+            { q: "ハムスターに絶対にあげてはいけない食べ物はどれ？", c: ["玉ねぎ・ネギ類やチョコレート", "キャベツやブロッコリー", "ゆでたササミや豆腐"], a: "玉ねぎ・ネギ類やチョコレート" },
+            { q: "手のひらサイズで丸っこい体と背中の線が特徴の、大人気の小型ハムスターは？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQekI_eAPS3751_qtKoBFP9-oqqISAuOJROfP_sNmatZg&s=10", c: ["ジャンガリアンハムスター", "ゴールデンハムスター", "モルモット"], a: "ジャンガリアンハムスター" },
+            { q: "この写真に写っている白くて丸いものはどっち？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfJnIwZipO46sOp-IJfVtBNUSKZWz9QuRJe0j6jJtrfQ&s=10", c: ["ハムスター", "雪見だいふく（お餅）"], a: "ハムスター" },
             { q: "ペットとして最も一般的で、体が大きめなこのハムスターは？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfV78FiapcMfPZikDbLAghny60iTDr-PO43TZ7i0opIg&s=10", c: ["ゴールデンハムスター", "ロボロフスキーハムスター", "チャイニーズハムスター"], a: "ゴールデンハムスター" }
         ];
 
@@ -87,6 +95,11 @@
             { q: "「ジャンガリアンハムスター」の背中には、どんな特徴的な模様がある？", c: ["頭からお尻にかけて1本の黒い線（背線）がある", "水玉模様がある", "縞模様（シマシマ）がある"], a: "頭からお尻にかけて1本の黒い線（背線）がある" },
             { q: "ハムスターの寿命は平均してどのくらい？", c: ["約2〜3年", "約10〜15年", "約6ヶ月"], a: "約2〜3年" },
             { q: "ゴールデンハムスターの腰のあたりにある「黒いシミ」のようなものは何？", c: ["臭腺（しゅうせん・においを出す器官）", "ホクロ", "ケガの跡"], a: "臭腺（しゅうせん・においを出す器官）" },
+            { q: "ハムスターの「ヒゲ」にはどんな大切な役割がある？", c: ["暗い場所でも障害物や壁との距離を測るセンサーの役割", "おしゃれのため", "食べ物の温度を測るため"], a: "暗い場所でも障害物や壁との距離を測るセンサーの役割" },
+            { q: "ハムスターがケージの金網を「ガジガジ」と噛み続ける主な理由は？", c: ["外に出たいというアピールやストレスのサイン", "金網が美味しいから", "歯を白くするため"], a: "外に出たいというアピールやストレスのサイン" },
+            { q: "ゴールデンハムスターの「キンクマ」という名前の由来になった動物は？", c: ["キンイロクマ（金色のクマ）", "キントウン（筋斗雲）", "キンギョ（金魚）"], a: "キンイロクマ（金色のクマ）" },
+            { q: "全身がアプリコット色（薄茶色）で、ゴールデンハムスターの中でも特に人気の高いこの種類は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIX_-e1FuI4q9v5GK7XApshxJ-Bp6YQHzGbu3t3uiW4g&s=10", c: ["キンクマハムスター", "ロボロフスキーハムスター", "チャイニーズハムスター"], a: "キンクマハムスター" },
+            { q: "白と茶色や黒のブチ模様が特徴的な、ゴールデンハムスターの柄の呼び名は？", img: "https://pure-animal.jp/wp-content/uploads/d1-12.jpg", c: ["バンデッド（またはブチ柄）", "サファイアブルー", "パールホワイト"], a: "バンデッド（またはブチ柄）" },
             { q: "目の上に白いマロ眉のような模様がある、世界最小のペットハムスターは？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbRHMYdyXft3dDNknbiDkwwDP7A9O7J-Rt2yUNa18nYw&s=10", c: ["ロボロフスキーハムスター", "キンクマハムスター", "キャンベルハムスター"], a: "ロボロフスキーハムスター" }
         ];
 
@@ -100,56 +113,58 @@
             { q: "「チャイニーズハムスター」が他のペットハムスターと大きく違う外見の特徴は？", c: ["しっぽが2〜3cmと少し長く、ネズミに近い見た目をしている", "耳がうさぎのように長い", "体長が30cm以上ある"], a: "しっぽが2〜3cmと少し長く、ネズミに近い見た目をしている" },
             { q: "ハムスターの心拍数（1分間に心臓が動く回数）はどのくらい？", c: ["約300〜500回", "約60〜80回（人間と同じ）", "約1,500回"], a: "約300〜500回" },
             { q: "ハムスターの胃は、前胃（ぜんい）と腺胃（せんい）のいくつに分かれている？", c: ["2つ", "1つ", "4つ（牛と同じ）"], a: "2つ" },
+            { q: "ジャンガリアンハムスターの「臭腺（においを出す器官）」は、体のどこにある？", c: ["お腹の真ん中（おへそのあたり）", "腰の両側", "耳の後ろ"], a: "お腹の真ん中（おへそのあたり）" },
+            { q: "ハムスターの頬袋には、最大で自分の体重の約何％くらいのエサを詰め込める？", c: ["約20％（体重100gなら約20g分）", "約1％", "約80％"], a: "約20％（体重100gなら約20g分）" },
+            { q: "ハムスターの「色覚（色の見え方）」はどうなっていると言われている？", c: ["ほぼ白黒（モノクロ）の世界に見えている", "人間と同じようにカラフルに見えている", "赤色だけハッキリ見える"], a: "ほぼ白黒（モノクロ）の世界に見えている" },
+            { q: "ジャンガリアンハムスターによく似ているが、目の周りにアイラインのような模様がある品種は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpzZ-gTTraN1D-8uAkLFzx05CEwh8WPVbqcJTE7lbSDw&s=10", c: ["キャンベルハムスター", "ロボロフスキーハムスター", "チャイニーズハムスター"], a: "キャンベルハムスター" },
+            { q: "ネズミのように少し長めのしっぽを持ち、細長い体型が特徴のハムスターは？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQW3CJZgpQ_EAbSiJ6LIIm5FB9JGSBXpSLDZg0bv9igSw&s=10", c: ["チャイニーズハムスター", "ジャンガリアンハムスター", "ゴールデンハムスター"], a: "チャイニーズハムスター" },
             { q: "ゴールデンハムスターの長毛種で、特にオスの腰の毛が長く伸びる種類は？", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJNphIzyiCtBpSKKbYC9LpfLmOIJCe_MLbxT9YxVwb0A&s=10", c: ["ロングヘアー（長毛種）", "サテンハムスター", "レックスハムスター"], a: "ロングヘアー（長毛種）" }
         ];
 
 
-        let nowQuiz = []; 
-        let count = 0;    
+        let nowQuiz = [];
+        let count = 0;
         let score = 0;
-        let userAnswers = [];    
+        let userAnswers = [];
+        let startTime = 0;
 
         function shuffle(array) {
-            const copy = [...array];
-            for (let i = copy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
-            }
-            return copy;
+        const copy = [...array];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
         }
 
         function startEasy() {
-            nowQuiz = shuffle(easyQuiz); 
-            count = 0;
-            score = 0;
-            userAnswers = [];
-            document.getElementById("level-box").style.display = "none";
-            document.getElementById("level-info").style.display = "none";
-            document.getElementById("quiz-box").style.display = "block";
-            show();
+        nowQuiz = shuffle(easyQuiz).slice(0, 10);
+        startGame();
         }
 
         function startNormal() {
-            nowQuiz = shuffle(normalQuiz); 
-            count = 0;
-            score = 0;
-            document.getElementById("level-box").style.display = "none";
-            document.getElementById("level-info").style.display = "none";
-            document.getElementById("quiz-box").style.display = "block";
-            show();
+        nowQuiz = shuffle(normalQuiz).slice(0, 10);
+        startGame();
         }
 
         function startHard() {
-            nowQuiz = shuffle(hardQuiz);
-            count = 0; 
-            score = 0;
-            document.getElementById("level-box").style.display = "none";
-            document.getElementById("level-info").style.display = "none";
-            document.getElementById("quiz-box").style.display = "block";
-            show();
+        nowQuiz = shuffle(hardQuiz).slice(0, 10);
+        startGame();
+        }
+
+        function startGame() {
+        count = 0;
+        score = 0;
+        userAnswers = [];
+        startTime = Date.now();
+        document.getElementById("level-box").style.display = "none";
+        document.getElementById("level-info").style.display = "none";
+        document.getElementById("quiz-box").style.display = "block";
+        show();
         }
 
         function show() {
+            document.getElementById("progress-text").textContent = "第" + (count + 1) + "問 / 全" + nowQuiz.length + "問";
             document.getElementById("question").textContent = nowQuiz[count].q;
 
             const imgElement = document.getElementById("quiz-image");
@@ -196,10 +211,12 @@
             if (count < nowQuiz.length) {
                 show();
             } else {
+                const elapsedTime = ((Date.now() - startTime) / 1000).toFixed(2);
                 document.getElementById("quiz-box").style.display = "none";
                 document.getElementById("result-box").style.display = "block";
                 document.getElementById("score-text").textContent = 
                     nowQuiz.length + "問中 " + score + "問 正解！";
+                document.getElementById("time-text").textContent = "クリアタイム：" + elapsedTime + "秒";
                 
                 const answerList = document.getElementById("answer-list");
                 answerList.innerHTML = "";
